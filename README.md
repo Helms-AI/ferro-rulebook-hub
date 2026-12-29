@@ -18,11 +18,11 @@ Always applied whenever this hub is used: `base`
 
 | Rule | Mode | Paths | Policy | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `rules/global/centralized-workflows.md` | `always` | — | locked | Requires all Ferro repos to use only a thin `.github/workflows/ferro.yml` caller referencing `Helms-AI/ferro-workflows@v1.0.1`. |
+| `rules/global/centralized-workflows.md` | `always` | — | locked | Requires all Ferro repositories to use only a thin .github/workflows/ferro.yml caller referencing Helms-AI/ferro-workflows@v1. |
 | `rules/global/core.md` | `always` | — | locked | Enforces strict repository segregation across the Ferro family; no application functionality may enter Helms-AI/ferro. |
 | `rules/global/cross-repo-session-handoff.md` | `always` | — | locked | Requires AI harnesses to spawn dedicated per-repo sessions and pass structured handoffs instead of directly editing across repositories. |
 | `rules/global/gitflow-semver.md` | `always` | — | locked | Standardizes GitFlow branching, SemVer lockstep, worktree cleanup, and canonical Rulebook discipline across Ferro repos. |
-| `rules/global/pure-ferro-patterns.md` | `always` | — | locked | Enforces 100% pure Ferro core code, zero-vtable traits, GoF/EIP design patterns, and machine-first JSON outputs. |
+| `rules/global/pure-ferro-patterns.md` | `always` | — | locked | Enforces 100% pure Ferro core code, zero-vtable traits, abstraction-driven naming (no gof/eip names), proven design patterns, and machine-first JSON outputs. |
 | `rules/global/tdd-and-perf.md` | `always` | — | locked | Mandates Red-Green-Refactor TDD and hard compile/runtime/size non-regression budgets across Ferro repos. |
 | `rules/stacks/app.md` | `always` | — | — | Standards for Ferro ecosystem applications and CLI/daemon tools (pinned releases, zero secret leaks, fail-closed validation). |
 | `rules/stacks/compiler.md` | `always` | — | — | Compiler-specific self-hosting, ratchet, blood oracle, and cross-target invariants for Helms-AI/ferro. |
@@ -42,7 +42,7 @@ Always applied whenever this hub is used: `base`
 | File | Policy ID | Rules | Lock | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 3 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
-| `policies/centralized-workflows-only.json` | `centralized-workflows-only` | 1 | locked | Deterministically blocks AI agents from writing bespoke `.github/workflows/*.yml` files outside `Helms-AI/ferro-workflows`. |
+| `policies/centralized-workflows-only.json` | `centralized-workflows-only` | 1 | locked | Deterministically blocks AI agents from writing bespoke GitHub Actions workflow files inside subscribed Ferro repositories. Workflow logic belongs centrally in Helms-AI/ferro-workflows. |
 | `policies/ferro-git-safety.json` | `ferro-git-safety` | 5 | locked | Deterministically forbids git force-push, prompts on git reset --hard, and restricts git worktree add to ~/.worktrees/** across all Ferro repos. |
 
 ## Subscribe from a Project or Globally
