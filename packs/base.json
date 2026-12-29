@@ -3,6 +3,7 @@
   "description": "Baseline shared rules for any repository",
   "extends": [],
   "rules": [
+    "global/centralized-workflows.md",
     "global/core.md",
     "global/cross-repo-session-handoff.md",
     "global/gitflow-semver.md",
@@ -10,5 +11,8 @@
     "global/tdd-and-perf.md",
     "workflows/cross-repo-handoff.md",
     "workflows/gitflow-release.md"
+  ],
+  "policies": [
+    "centralized-workflows-only.json"
   ]
 }
