@@ -3,6 +3,7 @@
   "description": "Baseline shared rules for any repository",
   "extends": [],
   "rules": [
+    "global/centralized-workflows.md",
     "global/core.md",
     "global/cross-repo-session-handoff.md",
     "global/gitflow-semver.md",
@@ -14,6 +15,7 @@
     "workflows/new-ferro-repo.md"
   ],
   "policies": [
+    "centralized-workflows-only.json",
     "ferro-git-safety.json"
   ]
 }

@@ -9,7 +9,7 @@ Always applied whenever this hub is used: `base`
 ## Packs
 
 - **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (2 local rules)
-- **`base`** **[required]** — Baseline shared rules for any repository (9 local rules, 1 policies)
+- **`base`** **[required]** — Baseline shared rules for any repository (10 local rules, 2 policies)
 - **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules, 1 policies)
 - **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (3 local rules)
 - **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (2 local rules)
@@ -18,6 +18,7 @@ Always applied whenever this hub is used: `base`
 
 | Rule | Mode | Paths | Policy | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| `rules/global/centralized-workflows.md` | `always` | — | locked | Requires all Ferro repos to use only a thin `.github/workflows/ferro.yml` caller referencing `Helms-AI/ferro-workflows@v1.0.1`. |
 | `rules/global/core.md` | `always` | — | locked | Enforces strict repository segregation across the Ferro family; no application functionality may enter Helms-AI/ferro. |
 | `rules/global/cross-repo-session-handoff.md` | `always` | — | locked | Requires AI harnesses to spawn dedicated per-repo sessions and pass structured handoffs instead of directly editing across repositories. |
 | `rules/global/gitflow-semver.md` | `always` | — | locked | Standardizes GitFlow branching, SemVer lockstep, worktree cleanup, and canonical Rulebook discipline across Ferro repos. |
@@ -41,6 +42,7 @@ Always applied whenever this hub is used: `base`
 | File | Policy ID | Rules | Lock | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 3 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
+| `policies/centralized-workflows-only.json` | `centralized-workflows-only` | 1 | locked | Deterministically blocks AI agents from writing bespoke `.github/workflows/*.yml` files outside `Helms-AI/ferro-workflows`. |
 | `policies/ferro-git-safety.json` | `ferro-git-safety` | 5 | locked | Deterministically forbids git force-push, prompts on git reset --hard, and restricts git worktree add to ~/.worktrees/** across all Ferro repos. |
 
 ## Subscribe from a Project or Globally
