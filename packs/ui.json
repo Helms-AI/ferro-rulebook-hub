@@ -1,0 +1,8 @@
+{
+  "name": "ui",
+  "description": "Rules for ferro-ui and cross-platform UI template repositories.",
+  "extends": [],
+  "rules": [
+    "stacks/ui.md"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "compiler",
+  "description": "Rules for the core Ferro language and self-hosted compiler repository.",
+  "extends": [],
+  "rules": [
+    "stacks/compiler.md"
+  ]
+}
