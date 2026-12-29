@@ -21,6 +21,23 @@
         "rm",
         "blood"
       ]
+    },
+    {
+      "decision": "forbidden",
+      "justification": "Never remove or modify blood/ inside Helms-AI/ferro.",
+      "kind": "command",
+      "pattern": [
+        "git",
+        "rm",
+        [
+          "-r",
+          "-f",
+          "-rf",
+          "-fr",
+          "--cached"
+        ],
+        "blood"
+      ]
     }
   ]
 }

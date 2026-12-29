@@ -35,7 +35,7 @@ Always applied whenever this hub is used: `base`
 
 | File | Policy ID | Rules | Lock | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 2 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
+| `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 3 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
 
 ## Subscribe from a Project or Globally
 
