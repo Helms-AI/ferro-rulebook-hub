@@ -8,7 +8,12 @@
     "global/gitflow-semver.md",
     "global/pure-ferro-patterns.md",
     "global/tdd-and-perf.md",
+    "stacks/ferro-compiler-pitfalls.md",
     "workflows/cross-repo-handoff.md",
-    "workflows/gitflow-release.md"
+    "workflows/gitflow-release.md",
+    "workflows/new-ferro-repo.md"
+  ],
+  "policies": [
+    "ferro-git-safety.json"
   ]
 }

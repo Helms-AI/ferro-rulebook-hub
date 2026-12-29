@@ -8,11 +8,11 @@ Always applied whenever this hub is used: `base`
 
 ## Packs
 
-- **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (1 local rules)
-- **`base`** **[required]** — Baseline shared rules for any repository (7 local rules)
+- **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (2 local rules)
+- **`base`** **[required]** — Baseline shared rules for any repository (9 local rules, 1 policies)
 - **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules, 1 policies)
-- **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (2 local rules)
-- **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (1 local rules)
+- **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (3 local rules)
+- **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (2 local rules)
 
 ## Rules Catalog
 
@@ -25,17 +25,23 @@ Always applied whenever this hub is used: `base`
 | `rules/global/tdd-and-perf.md` | `always` | — | locked | Mandates Red-Green-Refactor TDD and hard compile/runtime/size non-regression budgets across Ferro repos. |
 | `rules/stacks/app.md` | `always` | — | — | Standards for Ferro ecosystem applications and CLI/daemon tools (pinned releases, zero secret leaks, fail-closed validation). |
 | `rules/stacks/compiler.md` | `always` | — | — | Compiler-specific self-hosting, ratchet, blood oracle, and cross-target invariants for Helms-AI/ferro. |
+| `rules/stacks/ferro-compiler-pitfalls.md` | `glob` | `**/*.ferro` | — | Self-hosted Ferro v0.2.0 language, stdlib, and performance-test pitfalls to avoid when writing .ferro code. |
+| `rules/stacks/lockfile-and-contracts.md` | `glob` | `**/plugger*.lock`, `**/contracts/**` | — | Schema, SHA-256 digest, link_flags allowlist, and additive contract versioning rules for plugger*.lock and contracts/**. |
 | `rules/stacks/plugger.md` | `always` | — | — | Contract isolation, lockfile SHA-256, guarded kernel, and MCP boundary rules for ferro-plugger and provider repos. |
+| `rules/stacks/plugin-manifests.md` | `glob` | `plugin/**/plugin.json`, `.github/workflows/*.yml` | — | Keeps multi-harness plugin manifests in version lockstep and enforces thin, checksum-pinned Ferro CI workflows. |
 | `rules/stacks/provider-ffi-safety.md` | `glob` | `providers/**/*.ferro` | — | FFI isolation, ABI safety, macOS window bootstrap, and SHA-256 lockfile checklist when editing OS providers under providers/**/*.ferro. |
 | `rules/stacks/ui.md` | `always` | — | — | Atomic Design, WCAG AA theme TCK, pluggable UI seams, and Anti-AI-Slop invariants for ferro-ui and UI apps. |
 | `rules/workflows/cross-repo-handoff.md` | `on-demand` | — | locked | Structured template and checklist for handing off upstream or sibling repo work to a dedicated target-repo agent session. |
+| `rules/workflows/ferro-branding.md` | `on-demand` | — | — | Ferro visual identity, forged-iron + ferrous heme-crimson palette, Nano Banana icon set, and WCAG AA/AAA theme rules. |
 | `rules/workflows/gitflow-release.md` | `on-demand` | — | — | Step-by-step GitFlow and SemVer release checklist for cutting vX.Y.Z releases across Ferro repositories. |
+| `rules/workflows/new-ferro-repo.md` | `on-demand` | — | — | Standard day-0 bootstrap checklist for creating a new segregated Ferro family repository. |
 
 ## Executable Policies Catalog
 
 | File | Policy ID | Rules | Lock | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 3 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
+| `policies/ferro-git-safety.json` | `ferro-git-safety` | 5 | locked | Deterministically forbids git force-push, prompts on git reset --hard, and restricts git worktree add to ~/.worktrees/** across all Ferro repos. |
 
 ## Subscribe from a Project or Globally
 
