@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   ferro:
-    uses: Helms-AI/ferro-workflows/.github/workflows/ferro-ci-rulebook-hub.yml@v1
+    uses: Helms-AI/ferro-workflows/.github/workflows/ferro-ci-rulebook-hub.yml@v1.0.1
