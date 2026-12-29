@@ -3,6 +3,7 @@
   "description": "Rules for ferro-plugger and compile-time OS provider repositories.",
   "extends": [],
   "rules": [
+    "stacks/lockfile-and-contracts.md",
     "stacks/plugger.md",
     "stacks/provider-ffi-safety.md"
   ]

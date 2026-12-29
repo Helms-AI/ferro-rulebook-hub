@@ -3,6 +3,7 @@
   "description": "Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp).",
   "extends": [],
   "rules": [
-    "stacks/app.md"
+    "stacks/app.md",
+    "stacks/plugin-manifests.md"
   ]
 }
