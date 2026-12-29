@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "blood-oracle-readonly",
+  "description": "Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro.",
+  "locked": true,
+  "rules": [
+    {
+      "decision": "forbidden",
+      "justification": "blood/ is a frozen read-only upstream reference oracle in Helms-AI/ferro (HEAD:blood must equal upstream-blood^{tree}).",
+      "kind": "file_write",
+      "paths": [
+        "blood/**"
+      ]
+    },
+    {
+      "decision": "forbidden",
+      "justification": "Never remove or modify blood/ inside Helms-AI/ferro.",
+      "kind": "command",
+      "pattern": [
+        "git",
+        "rm",
+        "blood"
+      ]
+    }
+  ]
+}

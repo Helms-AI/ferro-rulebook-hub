@@ -4,5 +4,8 @@
   "extends": [],
   "rules": [
     "stacks/compiler.md"
+  ],
+  "policies": [
+    "blood-oracle-readonly.json"
   ]
 }

@@ -9,9 +9,9 @@ Always applied whenever this hub is used: `base`
 ## Packs
 
 - **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (1 local rules)
-- **`base`** **[required]** — Baseline shared rules for any repository (5 local rules)
-- **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules)
-- **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (1 local rules)
+- **`base`** **[required]** — Baseline shared rules for any repository (7 local rules)
+- **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules, 1 policies)
+- **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (2 local rules)
 - **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (1 local rules)
 
 ## Rules Catalog
@@ -26,7 +26,16 @@ Always applied whenever this hub is used: `base`
 | `rules/stacks/app.md` | `always` | — | — | Standards for Ferro ecosystem applications and CLI/daemon tools (pinned releases, zero secret leaks, fail-closed validation). |
 | `rules/stacks/compiler.md` | `always` | — | — | Compiler-specific self-hosting, ratchet, blood oracle, and cross-target invariants for Helms-AI/ferro. |
 | `rules/stacks/plugger.md` | `always` | — | — | Contract isolation, lockfile SHA-256, guarded kernel, and MCP boundary rules for ferro-plugger and provider repos. |
+| `rules/stacks/provider-ffi-safety.md` | `glob` | `providers/**/*.ferro` | — | FFI isolation, ABI safety, macOS window bootstrap, and SHA-256 lockfile checklist when editing OS providers under providers/**/*.ferro. |
 | `rules/stacks/ui.md` | `always` | — | — | Atomic Design, WCAG AA theme TCK, pluggable UI seams, and Anti-AI-Slop invariants for ferro-ui and UI apps. |
+| `rules/workflows/cross-repo-handoff.md` | `on-demand` | — | locked | Structured template and checklist for handing off upstream or sibling repo work to a dedicated target-repo agent session. |
+| `rules/workflows/gitflow-release.md` | `on-demand` | — | — | Step-by-step GitFlow and SemVer release checklist for cutting vX.Y.Z releases across Ferro repositories. |
+
+## Executable Policies Catalog
+
+| File | Policy ID | Rules | Lock | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `policies/blood-oracle-readonly.json` | `blood-oracle-readonly` | 2 | locked | Deterministically blocks file writes or git removals targeting the read-only blood/ reference oracle in Helms-AI/ferro. |
 
 ## Subscribe from a Project or Globally
 
