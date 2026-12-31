@@ -4,6 +4,7 @@
   "extends": [],
   "rules": [
     "stacks/app.md",
+    "stacks/atomic-ui-architecture.md",
     "stacks/plugin-manifests.md"
   ]
 }

@@ -3,6 +3,7 @@
   "description": "Rules for ferro-ui and cross-platform UI template repositories.",
   "extends": [],
   "rules": [
+    "stacks/atomic-ui-architecture.md",
     "stacks/ui.md",
     "workflows/ferro-branding.md"
   ]

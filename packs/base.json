@@ -4,6 +4,7 @@
   "extends": [],
   "rules": [
     "global/centralized-workflows.md",
+    "global/cli-domains-and-no-scripts.md",
     "global/core.md",
     "global/cross-repo-session-handoff.md",
     "global/gitflow-semver.md",
