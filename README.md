@@ -9,7 +9,7 @@ Always applied whenever this hub is used: `base`
 ## Packs
 
 - **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (3 local rules)
-- **`base`** **[required]** — Baseline shared rules for any repository (12 local rules, 2 policies)
+- **`base`** **[required]** — Baseline shared rules for any repository (14 local rules, 2 policies)
 - **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules, 1 policies)
 - **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (3 local rules)
 - **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (3 local rules)
@@ -18,12 +18,14 @@ Always applied whenever this hub is used: `base`
 
 | Rule | Mode | Paths | Policy | Description |
 | :--- | :--- | :--- | :--- | :--- |
+| `rules/global/blood-parity-first.md` | `always` | — | locked | Requires inspecting the read-only Blood oracle before designing Ferro core features and following Blood's proven design verbatim unless explicitly justified. |
 | `rules/global/centralized-workflows.md` | `always` | — | locked | Requires all Ferro repositories to use only a thin .github/workflows/ferro.yml caller referencing Helms-AI/ferro-workflows@v1. |
 | `rules/global/cli-domains-and-no-scripts.md` | `always` | — | locked | Enforces the 5-domain CLI ownership matrix, strict public-Ferro vs. Helms-AI separation, and zero ad-hoc guard/packaging scripts. |
 | `rules/global/core.md` | `always` | — | locked | Enforces strict repository segregation across the Ferro family; no application functionality may enter Helms-AI/ferro. |
 | `rules/global/cross-repo-session-handoff.md` | `always` | — | locked | Requires AI harnesses to spawn dedicated per-repo sessions and pass structured handoffs instead of directly editing across repositories. |
 | `rules/global/gitflow-semver.md` | `always` | — | locked | Standardizes GitFlow branching, SemVer lockstep, worktree cleanup, and canonical Rulebook discipline across Ferro repos. |
 | `rules/global/northstar-project-management.md` | `always` | — | — | Require Northstar for project management across all Ferro repositories and route Northstar friction to a dedicated Helms-AI/northstar self-improvement session via agent-bus. |
+| `rules/global/package-naming-taxonomy.md` | `always` | — | locked | Defines Ferro's three repo archetypes, monorepo-first dotted sub-packages, canonical 10-domain vocabulary, 1:1 surface mapping, plane separation, and grandfathered repos. |
 | `rules/global/pure-ferro-patterns.md` | `always` | — | locked | Enforces 100% pure Ferro core code, zero-vtable traits, abstraction-driven naming (no gof/eip names), proven design patterns, and machine-first JSON outputs. |
 | `rules/global/tdd-and-perf.md` | `always` | — | locked | Mandates Red-Green-Refactor TDD and hard compile/runtime/size non-regression budgets across Ferro repos. |
 | `rules/stacks/app.md` | `always` | — | — | Standards for Ferro ecosystem applications and CLI/daemon tools (pinned releases, zero secret leaks, fail-closed validation). |
