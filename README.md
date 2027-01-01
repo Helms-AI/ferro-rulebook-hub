@@ -8,11 +8,11 @@ Always applied whenever this hub is used: `base`
 
 ## Packs
 
-- **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (3 local rules)
+- **`app`** — Rules for Ferro applications and ecosystem tools (desktop, capture, harness-detection, acp). (5 local rules)
 - **`base`** **[required]** — Baseline shared rules for any repository (14 local rules, 2 policies)
 - **`compiler`** — Rules for the core Ferro language and self-hosted compiler repository. (1 local rules, 1 policies)
 - **`plugger`** — Rules for ferro-plugger and compile-time OS provider repositories. (3 local rules)
-- **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (3 local rules)
+- **`ui`** — Rules for ferro-ui and cross-platform UI template repositories. (4 local rules)
 
 ## Rules Catalog
 
@@ -38,7 +38,8 @@ Always applied whenever this hub is used: `base`
 | `rules/stacks/provider-ffi-safety.md` | `glob` | `providers/**/*.ferro` | — | FFI isolation, ABI safety, macOS window bootstrap, and SHA-256 lockfile checklist when editing OS providers under providers/**/*.ferro. |
 | `rules/stacks/ui.md` | `always` | — | — | Atomic Design, @ferro/theme@2 WCAG AA/AAA theme TCK, pluggable UI seams, ferro-architect audit-atomic, and Anti-AI-Slop invariants for Ferro UI libraries and apps. |
 | `rules/workflows/cross-repo-handoff.md` | `on-demand` | — | locked | Structured template and checklist for handing off upstream or sibling repo work to a dedicated target-repo agent session. |
-| `rules/workflows/ferro-branding.md` | `on-demand` | — | — | Ferro visual identity, forged-iron + ferrous heme-crimson palette, Nano Banana icon set, and WCAG AA/AAA theme rules. |
+| `rules/workflows/design-with-ferro-designer.md` | `on-demand` | — | — | How an agent designs websites, desktop, mobile and other apps with Ferro Designer: source, design system, build, look, fix, record, push. |
+| `rules/workflows/ferro-branding.md` | `on-demand` | — | — | Ferro visual identity: the cut-steel product marks, steel and crimson palette, type, voice, and WCAG AA/AAA theme rules. |
 | `rules/workflows/gitflow-release.md` | `on-demand` | — | — | Step-by-step GitFlow and SemVer release checklist for cutting vX.Y.Z releases across Ferro repositories. |
 | `rules/workflows/new-ferro-repo.md` | `on-demand` | — | — | Standard day-0 bootstrap checklist for creating a new segregated Ferro family repository. |
 
