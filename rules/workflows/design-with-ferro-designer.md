@@ -24,11 +24,11 @@ Follow these steps when you design or redesign a website, a desktop app, a mobil
 
 | Check | Pass |
 | :--- | :--- |
-| Sizes | Right at 1920, 1440, 820 and 390 pixels, from top to bottom |
+| Sizes | Right at 1920, 1440, 1024, 820 and 390 pixels, from top to bottom |
 | Motion | Right at every step of the scroll, and complete with reduced motion |
 | Fallback | A real picture stands in when 3D or an image cannot load |
 | Controls | Each one tried with pointer and keyboard, including refusal and empty states |
-| Reading | `app_accessibility` lists no AA or AAA issues at each size. Text never crosses a busy picture |
+| Reading | `app_accessibility` lists no AA or AAA issues at each size, and in each state (`each` tries every choice). Text never crosses a busy picture |
 | Content | The four parts below are complete |
 | Health | `app_diagnostics` shows no problems and close to 60 frames a second |
 | Truth | Every claim still matches its source |
@@ -50,5 +50,6 @@ Follow these steps when you design or redesign a website, a desktop app, a mobil
 ## Pictures
 
 - Generate pictures with `forge_image_generate`. Make one master, then make each later state from it with `forge_asset_refine` so that they line up.
+- Product pages use the crew from the branding rule.
 - Open every picture before you use it. Results that run at the same time can return in another order.
 - Never generate text, logos, screenshots or people presented as real.
