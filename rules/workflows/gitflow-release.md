@@ -18,7 +18,7 @@ Nothing is signed until the repository has a `release` environment with the sign
 ## Repositories without `ferro.product.json`
 
 1. **Cut release branch:** Branch `release/vX.Y.Z` off a clean, up-to-date `develop` (or create canonical worktree `~/.worktrees/<repo>/release-vX.Y.Z`).
-2. **Version lockstep:** Update `VERSION`, exported code version function (e.g., `pub fn ..._version() -> str`), plugin manifests (if present), and `CHANGELOG.md` in one commit following SemVer (`feat:` minor, `fix:`/`perf:` patch, `feat!:`/`BREAKING CHANGE:` major).
+2. **Version lockstep:** Update `VERSION`, exported code version function (e.g., `pub fn ..._version() -> str`), plugin manifests (if present), and `CHANGELOG.md` in one commit following SemVer (`feat:` minor, `fix:`/`perf:` patch, `feat!:`/`BREAKING CHANGE:` major, or minor while the version is below 1.0; only a person chooses 1.0.0).
 3. **Run full verification gates:**
    - `node .rules/sync.mjs --check`
    - `ferro check --json .` and `ferro test .`
