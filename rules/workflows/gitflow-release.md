@@ -6,7 +6,16 @@ priority: 55
 
 # GitFlow & SemVer Release Checklist (`vX.Y.Z`)
 
-Use `ferro-ctl release` when it is available: it performs these steps in order. Follow them by hand only for a repository that has not moved to it yet.
+In a repository with `ferro.product.json`, use `ferro-ctl release`:
+
+1. Run `ferro-ctl release plan` and show the plan to the person who decides.
+2. After they agree, start the release with the plan ID. It makes `release/vX.Y.Z`, updates every version and the changelog, and opens the pull request to `main`.
+3. A person approves the merge to `main`. **That merge starts the release.** Do not tag, sign or upload by hand.
+4. The pipeline builds, waits for approval to sign, signs, checks the files, publishes the GitHub Release, opens the marketplace pull request and merges `main` back into `develop`.
+
+Nothing is signed until the repository has a `release` environment with the signing secrets. Agents never enter, read or ask for those values.
+
+## Repositories without `ferro.product.json`
 
 1. **Cut release branch:** Branch `release/vX.Y.Z` off a clean, up-to-date `develop` (or create canonical worktree `~/.worktrees/<repo>/release-vX.Y.Z`).
 2. **Version lockstep:** Update `VERSION`, exported code version function (e.g., `pub fn ..._version() -> str`), plugin manifests (if present), and `CHANGELOG.md` in one commit following SemVer (`feat:` minor, `fix:`/`perf:` patch, `feat!:`/`BREAKING CHANGE:` major).
