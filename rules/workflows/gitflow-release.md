@@ -8,8 +8,8 @@ priority: 55
 
 In a repository with `ferro.product.json`, use `ferro-ctl release`:
 
-1. Run `ferro-ctl release plan` and show the plan to the person who decides.
-2. After they agree, start the release with the plan ID. It makes `release/vX.Y.Z`, updates every version and the changelog, and opens the pull request to `main`.
+1. Run `ferro-ctl release`. It changes nothing. Show its plan to the person who decides.
+2. After they agree, run `ferro-ctl release --plan ID`. It makes `release/vX.Y.Z`, updates every version and the changelog, and opens the pull request to `main`.
 3. A person approves the merge to `main`. **That merge starts the release.** Do not tag, sign or upload by hand.
 4. The pipeline builds, waits for approval to sign, signs, checks the files, publishes the GitHub Release, opens the marketplace pull request and merges `main` back into `develop`.
 
