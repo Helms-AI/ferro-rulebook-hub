@@ -1,5 +1,5 @@
 ---
-description: "Enforces 1-component-per-file Atomic Design, the 5-layer acyclic UI DAG, share-first composition, full ThemeTokens parameterization, and ferro-architect audit-atomic enforcement."
+description: "Enforces 1-component-per-file Atomic Design, the 5-layer acyclic UI DAG, share-first composition, full ThemeTokens parameterization, and the Ferro Architect atomic audit."
 mode: always
 priority: 55
 locked: true
@@ -14,4 +14,4 @@ rationale: "Prevents cyclical peer dependencies, bundled grab-bag files, duplica
   - **Internal atomic tier DAG (strictly upward-only):** `core/` → `atoms/` → `molecules/` → `organisms/` → `templates/` → `pages/`. Lower tiers MUST NEVER reference symbols from higher tiers or introduce dependency cycles.
 - **Share-first cross-application composition:** Applications MUST consume shared tokens from `ferro-theme`, UI controls from `ferro-ui`, and visualizations from `ferro-charts`. Never copy-paste `Rgb`, WCAG luminance/contrast math, or palette tables, and never duplicate local atoms or molecules; upstream reusable components to the owning UI library via Session-Per-Repo Handoff.
 - **Full Theme Engine parameterization:** Every atom carries `ControlBase` (with `AtomThemeOverride`) and resolves all visual tokens through `ThemeTokens` — zero hardcoded hex color literals in emitters, zero ignored `_t: ThemeTokens` parameters, and 100% WCAG 2.1 AA/AAA pass via `run_theme_tck`.
-- **Pure-Ferro CLI enforcement:** Every UI library and UI-bearing app MUST pass `ferro-architect audit-atomic --json .` locally and in CI (`atomic-guard: true`). Use `ferro-architect scaffold-component` when adding new components.
+- **Checked by Ferro Architect:** Every UI library and UI-bearing app MUST pass `plugger_audit_atomic`, requested from the running Ferro Architect app over MCP. Use `plugger_scaffold_component` when adding new components. Keep an existing `atomic-guard: true` CI setting only until the `architecture` commit status works in that repository.
